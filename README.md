@@ -6,8 +6,6 @@ Sinir ağı beyinli yaratıkların **doğal seçilimle** evrimleştiği, tamamen
 Başlangıçta yaratıkların beyinleri tamamen rastgele: anlamsızca dönüp duruyorlar. Birkaç dakika sonra yemeğe yönelmeyi,
 verimli bölgelerde toplanmayı ve enerjilerini idareli kullanmayı **kendi kendilerine** keşfediyorlar.
 
-**[▶ Canlı demo](https://yunusemreyildiz886-creator.github.io/Evrim-projesi/)** — indirme yok, kurulum yok, telefonda da çalışır.
-
 ![Simülasyon ekran görüntüsü](docs/screenshot.png)
 
 ---
@@ -87,7 +85,7 @@ src/
 
 ## 🛠️ Teknolojiler
 
-TypeScript · Vite · HTML5 Canvas · GitHub Actions + GitHub Pages. Çalışma zamanında **sıfır bağımlılık**.
+TypeScript · Vite · HTML5 Canvas. Çalışma zamanında **sıfır bağımlılık**.
 
 ## 🗺️ Yol haritası
 
