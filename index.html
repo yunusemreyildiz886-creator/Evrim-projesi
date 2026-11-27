@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070b16" />
-    <title>Evrim — Yapay Yaşam Simülasyonu</title>
+    <meta name="theme-color" content="#05080f" />
+    <title>Evrim — 7 Milyon Yıl ve Ötesi</title>
     <meta
       name="description"
-      content="Sinir ağı beyinli yaratıkların doğal seçilimle evrimleştiği, tarayıcıda çalışan yapay yaşam simülasyonu."
+      content="İnsan evriminin 7 milyon yıllık interaktif hikâyesi, geleceğe dair bilimsel senaryolar ve sinir ağı beyinli yaratıklarla canlı bir evrim simülasyonu."
     />
     <link
       rel="icon"
@@ -15,97 +15,29 @@
     />
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
+    <header class="appbar">
+      <a class="brand" href="#hikaye">
         <span class="logo">🧬</span>
-        <div>
-          <h1>Evrim</h1>
-          <p>Kimse onlara bir şey öğretmedi. Sadece en iyiler hayatta kalıyor.</p>
-        </div>
-      </div>
-      <div class="speed" role="group" aria-label="Simülasyon hızı">
-        <button data-speed="0" title="Duraklat (boşluk)">⏸</button>
-        <button data-speed="1" class="active">1×</button>
-        <button data-speed="4">4×</button>
-        <button data-speed="15">15×</button>
-        <button data-speed="40">40×</button>
-      </div>
+        <span class="brand-text"><b>Evrim</b><small>7 milyon yıl ve ötesi</small></span>
+      </a>
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="#hikaye" data-route="hikaye">🦴 <span>Hikâye</span></a>
+        <a href="#gelecek" data-route="gelecek">🔮 <span>Gelecek</span></a>
+        <a href="#laboratuvar" data-route="laboratuvar">🧪 <span>Laboratuvar</span></a>
+      </nav>
     </header>
 
-    <main class="layout">
-      <section class="stage">
-        <canvas id="world" aria-label="Simülasyon dünyası"></canvas>
-        <div class="hint" id="hint">Bir yaratığa dokun → beynini canlı izle</div>
-      </section>
-
-      <aside class="panel">
-        <div class="card">
-          <div class="stats">
-            <div class="stat"><span class="label">Zaman</span><span class="value" id="s-time">0</span></div>
-            <div class="stat"><span class="label">Popülasyon</span><span class="value" id="s-pop">0</span></div>
-            <div class="stat"><span class="label">En ileri nesil</span><span class="value" id="s-gen">0</span></div>
-            <div class="stat"><span class="label">Yemeğe isabet</span><span class="value accent" id="s-aim">–</span></div>
-            <div class="stat"><span class="label">Doğum</span><span class="value" id="s-births">0</span></div>
-            <div class="stat"><span class="label">Ölüm</span><span class="value" id="s-deaths">0</span></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>🧠 Beyin</h2>
-            <button class="ghost" id="btn-best">🏆 En iyisini seç</button>
-          </div>
-          <canvas id="brain" class="brain"></canvas>
-          <div class="creature-info" id="creature-info"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>📈 Evrim</h2>
-            <div class="legend">
-              <span><i style="background: #38bdf8"></i>Yemeğe isabet</span>
-              <span><i style="background: #f59e0b"></i>Popülasyon</span>
-            </div>
-          </div>
-          <canvas id="chart" class="chart"></canvas>
-        </div>
-
-        <div class="card">
-          <h2>⚙️ Dünya ayarları</h2>
-          <label class="slider">
-            <span>Yemek bolluğu <b id="v-food"></b></span>
-            <input type="range" id="r-food" min="0.3" max="2" step="0.1" />
-          </label>
-          <label class="slider">
-            <span>Mutasyon oranı <b id="v-mut"></b></span>
-            <input type="range" id="r-mut" min="0.01" max="0.4" step="0.01" />
-          </label>
-          <button class="danger" id="btn-reset">↺ Dünyayı sıfırla</button>
-        </div>
-
-        <details class="card about">
-          <summary>Nasıl çalışıyor?</summary>
-          <ol>
-            <li>
-              Her yaratığın <b>7 duyusu</b> var: en yakın yemeğin ve komşunun yönü ve uzaklığı, önündeki duvar, kendi
-              enerjisi ve hızı.
-            </li>
-            <li>Bu duyular küçük bir <b>sinir ağına</b> girer; ağ ne kadar döneceğine ve ne kadar hızlanacağına karar verir.</li>
-            <li>Hareket etmek <b>enerji</b> harcatır, yemek enerji verir. Enerjisi biten ölür.</li>
-            <li>Yeterince enerji toplayan <b>çoğalır</b>: yavrusu beynini küçük rastgele değişikliklerle (mutasyon) miras alır.</li>
-            <li>
-              Ağ hiç <b>eğitilmez</b>. Kötü beyinler ölür, iyileri çoğalır — birkaç dakika içinde yaratıklar yemeğe yönelmeyi
-              kendi kendine "keşfeder".
-            </li>
-          </ol>
-          <p class="muted">Renkler soyları gösterir: yavrular ebeveynlerinin rengine yakın doğar.</p>
-        </details>
-
-        <footer class="credit">
-          <a href="https://github.com/yunusemreyildiz886-creator/Evrim-projesi" target="_blank" rel="noopener">GitHub'da kaynak kod</a>
-        </footer>
-      </aside>
+    <main>
+      <div class="page" id="page-hikaye" hidden></div>
+      <div class="page" id="page-gelecek" hidden></div>
+      <div class="page" id="page-laboratuvar" hidden></div>
     </main>
+
+    <footer class="site-footer">
+      Açık kaynak ·
+      <a href="https://github.com/yunusemreyildiz886-creator/Evrim-projesi" target="_blank" rel="noopener">GitHub'da kaynak kod</a>
+      · Tarihler yaklaşıktır; yeni buluntularla güncellenebilir.
+    </footer>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

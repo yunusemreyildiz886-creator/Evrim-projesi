@@ -1,6 +1,6 @@
 /**
  * Simülasyonun tüm ayarları tek yerde.
- * Bazıları (yemek miktarı, mutasyon oranı) arayüzden canlı olarak değiştirilebilir.
+ * Bazıları (yemek miktarı, mutasyon oranı, avcılar) arayüzden canlı olarak değiştirilebilir.
  */
 export const CONFIG = {
   // Dünya
@@ -20,7 +20,7 @@ export const CONFIG = {
   foodPatchRatio: 0.55, // yemeklerin ne kadarı bu bölgelerde doğar
   foodPatchSpread: 130,
 
-  // Beden
+  // Beden (av)
   creatureRadius: 7,
   foodRadius: 3,
   visionRange: 170,
@@ -28,7 +28,7 @@ export const CONFIG = {
   maxTurn: 0.14, // radyan / adım
   acceleration: 0.2,
 
-  // Enerji ekonomisi
+  // Enerji ekonomisi (av)
   startEnergy: 100,
   maxEnergy: 220,
   reproduceAt: 170, // bu enerjiye ulaşan yaratık çoğalır
@@ -37,6 +37,29 @@ export const CONFIG = {
   baseMetabolism: 0.12, // yaşamanın sabit maliyeti
   moveCost: 0.03, // hız² ile çarpılır: hızlı koşmak pahalı
   maxAge: 5000,
+
+  // Avcılar: daha hızlı ama daha hantal dönüyorlar → av çeviklikle kaçabilir
+  predatorsEnabled: true,
+  initialPredators: 8,
+  minPredators: 4,
+  maxPredators: 50,
+  predatorRadius: 11,
+  predatorVision: 260,
+  predatorMaxSpeed: 3.0,
+  predatorMaxTurn: 0.11,
+  predatorStartEnergy: 160,
+  predatorMaxEnergy: 320,
+  predatorReproduceAt: 280,
+  predatorChildEnergy: 120,
+  predatorReproduceCost: 150,
+  predatorMetabolism: 0.2,
+  predatorMoveCost: 0.045,
+  predatorMaxAge: 7000,
+  /** Avladığı yaratığın enerjisinin ne kadarını alır (+ sabit kısım) */
+  predatorFeedBase: 60,
+  predatorFeedRatio: 0.5,
+  /** Avcının bir avdan sonra sindirim süresi (adım) — art arda yiyip patlamasın */
+  predatorDigestTicks: 90,
 
   // Beyin ve evrim
   hiddenSize: 6,
@@ -47,4 +70,7 @@ export const CONFIG = {
   // İstatistik
   historyInterval: 120,
   historyLength: 400,
+
+  // Görsel
+  trailLength: 10,
 };

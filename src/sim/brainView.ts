@@ -1,5 +1,5 @@
 import { INPUT_LABELS, OUTPUT_LABELS, type Creature } from './creature';
-import { fitCanvas } from './canvas';
+import { fitCanvas } from '../shared/canvas';
 
 const POS = [45, 212, 191]; // turkuaz: pozitif sinyal
 const NEG = [248, 113, 113]; // kırmızı: negatif sinyal
@@ -74,7 +74,7 @@ export function drawBrain(canvas: HTMLCanvasElement, creature: Creature | null):
   ctx.font = '11px system-ui, sans-serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'right';
-  INPUT_LABELS.forEach((label, i) => {
+  INPUT_LABELS[creature.kind].forEach((label, i) => {
     ctx.fillStyle = '#cbd5e1';
     ctx.fillText(label, layerX[0] - radius - 6, neuronY[0][i]);
   });

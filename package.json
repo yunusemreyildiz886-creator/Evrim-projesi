@@ -10,7 +10,12 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/topojson-client": "^3.1.5",
     "typescript": "^5.6.3",
     "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

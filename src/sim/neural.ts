@@ -1,4 +1,4 @@
-import { clamp, gaussian } from './utils';
+import { clamp, gaussian } from '../shared/utils';
 
 /**
  * Sıfırdan yazılmış küçük bir ileri beslemeli sinir ağı.
