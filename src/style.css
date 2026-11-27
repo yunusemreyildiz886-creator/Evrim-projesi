@@ -70,7 +70,7 @@ canvas {
 /* ================= Üst bar ================= */
 .appbar {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   z-index: 10;
   display: flex;
   align-items: center;
@@ -938,7 +938,7 @@ canvas.chart {
   }
 
   main {
-    padding: 12px 12px 8px;
+    padding: 12px 16px 8px;
   }
 
   .hero {
